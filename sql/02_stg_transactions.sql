@@ -130,10 +130,16 @@ JOIN `${project}.${dataset}.dim_item` d USING (item_id)
 WINDOW w AS (PARTITION BY f.item_id ORDER BY f.week_start);
 
 -- name: create_item_year_tier
--- Price tier = tercile of cost-per-liter within (family, year) among items selling >= 52 bottles that year.
+-- Price tier = tercile of cost-per-liter within (family, size band, year) among items selling >= 52 bottles
+-- that year. Banding by size keeps 50ml minis (high cost per liter) from being labelled "Premium":
+-- tiers compare a SKU with same-size peers in its category.
 CREATE OR REPLACE TABLE `${project}.${dataset}.item_year_tier` AS
 WITH iy AS (
   SELECT item_id, family, EXTRACT(YEAR FROM week_start) AS year,
+         CASE WHEN APPROX_TOP_COUNT(volume_ml, 1)[OFFSET(0)].value <= 200 THEN 'mini (<=200ml)'
+              WHEN APPROX_TOP_COUNT(volume_ml, 1)[OFFSET(0)].value <= 500 THEN 'half (201-500ml)'
+              WHEN APPROX_TOP_COUNT(volume_ml, 1)[OFFSET(0)].value <= 1000 THEN 'standard (501-1000ml)'
+              ELSE 'large (>1000ml)' END AS size_band,
          APPROX_QUANTILES(cost / (volume_ml / 1000), 2)[OFFSET(1)] AS cost_per_liter,
          SUM(bottles) AS year_bottles
   FROM `${project}.${dataset}.panel_item_week`
@@ -141,8 +147,8 @@ WITH iy AS (
   GROUP BY 1, 2, 3
   HAVING SUM(bottles) >= 52
 )
-SELECT item_id, family, year, cost_per_liter, year_bottles,
-       CASE NTILE(3) OVER (PARTITION BY family, year ORDER BY cost_per_liter)
+SELECT item_id, family, year, size_band, cost_per_liter, year_bottles,
+       CASE NTILE(3) OVER (PARTITION BY family, size_band, year ORDER BY cost_per_liter)
          WHEN 1 THEN 'Value' WHEN 2 THEN 'Mid' ELSE 'Premium' END AS tier
 FROM iy;
 

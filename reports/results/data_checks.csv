@@ -1,0 +1,15 @@
+assertion,passed
+"no duplicate (cohort, role, item, k) keys",True
+"every unit has all 21 weeks of the [-8,+12] window",True
+"no missing or negative outcomes (zero-filled, floored at 0)",True
+roles are the expected set,True
+one shock (treated unit) per cohort,True
+"all shocks within pre-registered size [5%, 25%]",True
+"treated price stable +/-1% over [-8,-1] (vs old price)",True
+"treated price stable +/-1% over [0,+12] (vs new price)",True
+control/rival prices flat +/-1% over whole window,True
+primary controls never share the treated family (SUTVA),True
+same-family controls and rivals share the treated family,True
+rivals share bottle size and tier with the treated SKU,True
+exactly 5 primary controls per cohort,True
+pre-period volume >= 10 bottles/week for all shocks,True

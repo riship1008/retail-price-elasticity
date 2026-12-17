@@ -1,0 +1,5 @@
+role,n_pairs,n_cohorts_with_any,mean_per_cohort,n_distinct_items
+control,5850,1170,5.0,1990
+control_noseason,5850,1170,5.0,2068
+control_same,5850,1170,5.0,1949
+rival,50793,1158,43.86,2636

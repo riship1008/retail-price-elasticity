@@ -1,0 +1,6 @@
+role,n,mean_pre_log_volume,mean_pre_trend,median_pre_bottles,mean_log_cost,smd_pre_log_volume,smd_pre_trend,smd_log_cost
+treated,1170,4.236,-0.0413,69.4,2.255,0.0,0.0,0.0
+rival,50793,4.113,-0.0007,64.1,2.412,-0.089,0.046,0.218
+control_same,5850,4.232,-0.0113,67.3,2.293,-0.003,0.034,0.053
+control_noseason,5850,4.229,-0.0236,70.8,2.205,-0.005,0.02,-0.07
+control,5850,4.23,-0.0234,70.0,2.186,-0.004,0.02,-0.097

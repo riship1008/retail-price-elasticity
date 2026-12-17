@@ -15,3 +15,7 @@ min_obs_pre: 4           # weeks with an observed (ordered) price in [-8,-1], gu
 min_obs_post: 6          # weeks with an observed price in [0,+12]
 n_controls: 5            # nearest-neighbour cross-family controls per shock
 min_year: 2017           # statutory 1.5x markup holds on >=99.9% of rows from 2017
+
+# AMENDMENT (2026-12-17, still before any outcome estimation): price tier redefined from cost-per-liter
+# terciles within (family, year) to terciles within (family, size band, year), because per-liter
+# pricing put 50ml minis into "Premium". Shock criteria above are unchanged.
