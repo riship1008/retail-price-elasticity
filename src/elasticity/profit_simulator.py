@@ -45,7 +45,7 @@ def shrink_cells(el: pd.DataFrame) -> pd.DataFrame:
     fam = st[st.segment_type == "Family"].set_index("segment")[["elasticity", "se"]]
     cells = st[st.segment_type == "Family x Tier"].copy()
     cells[["family", "tier"]] = cells.segment.str.split(" · ", expand=True)
-    cells = cells.join(fam, on="family", rsuffix="_family")
+    cells = cells.merge(fam.add_suffix("_family"), left_on="family", right_index=True, how="left")
     dev = cells.elasticity - cells.elasticity_family
     wi = 1 / cells.se ** 2                                    # DerSimonian-Laird
     q_stat = float(np.sum(wi * dev ** 2))
