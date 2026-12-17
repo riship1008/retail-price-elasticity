@@ -1,0 +1,9 @@
+stage,n
+items flagged sku_split,369
+dim_item rows (items),12468
+item-weeks with extreme returns (< -100 bottles in a line),47
+panel_item_week rows (zero-filled),1812742
+stg_item_week rows (item-weeks with orders),1113305
+panel zero-order weeks,699801
+source rows 2017+ with cost > 0,23308845
+source rows (all years),34016839

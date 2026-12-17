@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elasticity"
+version = "1.0.0"
+description = "Causal wholesale price elasticity and brand substitution from Iowa ABD price shocks (stacked event-study DiD, PPML)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

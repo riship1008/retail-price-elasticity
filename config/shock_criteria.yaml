@@ -1,0 +1,17 @@
+# PRE-REGISTERED SHOCK DEFINITION
+# Locked 2026-12-17 after inspecting ONLY the price-change histogram and pre-period volume
+# (reports/bigquery_outputs/03_int_price_shocks__price_change_histogram.csv,
+#  03_int_price_shocks__candidate_shock_counts.csv). No post-shock bottles were viewed.
+# Committed under git tag `preregistration` before 04/05 (control matching, outcome panel) were built.
+#
+# Choice: 5% floor (PRD default range 5-25%) gives 1,252 candidate shocks across all 21 family x tier
+# cells and 131 distinct shock weeks; a 10% floor would leave only 372.
+min_shock: 0.05          # minimum wholesale cost increase (fraction)
+max_shock: 0.25          # maximum (larger jumps are often re-coded SKUs; see price_outlier_audit)
+stab_tol: 0.01           # price must stay within +/-1% ...
+                         # ... over [-8,-1] around the old price and [0,+12] around the new price
+min_pre_bottles: 10      # mean weekly bottles over [-8,-1]
+min_obs_pre: 4           # weeks with an observed (ordered) price in [-8,-1], guards stale carry-forward
+min_obs_post: 6          # weeks with an observed price in [0,+12]
+n_controls: 5            # nearest-neighbour cross-family controls per shock
+min_year: 2017           # statutory 1.5x markup holds on >=99.9% of rows from 2017
