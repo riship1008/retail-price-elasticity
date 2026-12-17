@@ -1,0 +1,7 @@
+check,statistic,p_value,verdict
+"Parallel pre-trends (joint Wald, k=-8..-4)",chi2(5) = 9.97,0.07615996209832558,Pass
+"Anticipation: volume lift at k=-2,-1",+0.1% (95% CI -3.9% to +4.2%),0.9756264099032196,No detectable stockpiling
+"Post-hike drawdown at k=+1,+2",+6.5% (95% CI -1.5% to +15.2%),0.11518785620461092,No detectable drawdown
+"In-time placebo (fake shock 12 wks early, 1052 cohorts)",placebo elasticity +0.34 (95% CI -0.45 to +1.14),0.3959601452502933,Pass
+In-space placebo (200 fake shocks on control SKUs),true steady beta -0.040 vs placebo SD 0.017,0.005,Effect outside placebo distribution
+SUTVA bias audit (same-family minus cross-family controls),steady elasticity -0.51 vs -0.41 (bias -0.10),,Same-family controls overstate sensitivity

@@ -1,0 +1,2 @@
+n_raise_segments,n_hold_segments,n_insufficient_segments,n_discount_segments,total_expected_lift,total_lo,total_hi,p_total_positive,headline_dp,total_lift_at_10pct,total_lift_at_10pct_lo,total_lift_at_10pct_hi,p_total_positive_at_10pct,baseline_gp_raise_segments,margin,tau2,n_sims
+4,2,12,3,17005330.153218146,10049414.098468387,24262128.75968757,1.0,0.1,8326947.105025722,5082611.015270318,11587524.7309965,1.0,27612312.923766106,0.33345046077259577,2.9644128489888173,10000
