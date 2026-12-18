@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from . import config
-from .did_estimator import RESULTS
+RESULTS = config.REPORTS / "results"
 
 N_SIMS = 10_000
 GRID = np.round(np.arange(-0.15, 0.2001, 0.01), 2)
