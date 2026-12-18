@@ -93,12 +93,12 @@ Elasticity = mean β over the window ÷ volume-weighted mean ln(1 + ΔP) (log-po
 | **Steady state (k = +5…+12), primary** | **-0.41** | **-1.04 to +0.23** | **-3.3%** |
 | Donut DiD (drop k = −2…+2) | -0.24 | -0.84 to +0.35 | -2.0% |
 
-The short-run estimate is *positive*: orders rise in the first weeks after a hike, the opposite of the stockpiling-and-drawdown pattern the PRD anticipated. Steady state is the only window fit for pricing decisions. By tier: Value -0.09 (-0.57 to +0.39), Mid -1.10 (-2.00 to -0.19), Premium -1.03 (-4.29 to +2.23). Family × tier cells are shrunk toward their family by empirical Bayes (DerSimonian–Laird τ² = 2.96) before they reach the simulator.
+The short-run estimate is *positive*: orders rise in the first weeks after a hike, the opposite of the stockpiling-and-drawdown pattern the original plan anticipated. Steady state is the only window fit for pricing decisions. By tier: Value -0.09 (-0.57 to +0.39), Mid -1.10 (-2.00 to -0.19), Premium -1.03 (-4.29 to +2.23). Family × tier cells are shrunk toward their family by empirical Bayes (DerSimonian–Laird τ² = 2.96) before they reach the simulator.
 
 ### Brand substitution
 ![Substitution](assets/substitution_event_study.png)
 
-Each shock has about 44 flat-price rivals: same category, bottle size and tier. Their orders show **no pre-trend**, then a gradual post-hike decline of -4.7% per SKU. The PRD's "recaptured vs. exited" split is therefore **not identified**: there is no positive rival response to share out. The likely reason is that 90% of shocks share their week and category with other hikes (ABD price-list waves). The rival estimate measures how a category reacts to a *wave*, and buyers cut the whole category. Rivals are de-duplicated per category-week, so their volume is counted only once.
+Each shock has about 44 flat-price rivals: same category, bottle size and tier. Their orders show **no pre-trend**, then a gradual post-hike decline of -4.7% per SKU. The planned "recaptured vs. exited" split is therefore **not identified**: there is no positive rival response to share out. The likely reason is that 90% of shocks share their week and category with other hikes (ABD price-list waves). The rival estimate measures how a category reacts to a *wave*, and buyers cut the whole category. Rivals are de-duplicated per category-week, so their volume is counted only once.
 
 ## 5 · Validation and SUTVA audit
 
@@ -144,6 +144,4 @@ BQ_PROJECT=<your-project> make sql export    # ~17 GB scanned; builds data/*.par
 make analysis test notebooks  # checks -> estimates -> validation -> substitution -> simulator -> metrics -> figures -> README
 make app                      # Streamlit dashboard
 ```
-Every number in this README is rendered from [`reports/metrics.json`](reports/metrics.json) and [`reports/results/`](reports/results/) by [`src/elasticity/readme.py`](src/elasticity/readme.py). None are typed by hand.
-
-`PRD.md` holds the original product requirements.
+Every number in this README comes from [`reports/metrics.json`](reports/metrics.json) and [`reports/results/`](reports/results/), which the pipeline writes.

@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 NB := .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=retail-price-elasticity
 
-.PHONY: setup sql export checks estimate validate substitution simulate report figures readme notebooks test app analysis all clean
+.PHONY: setup sql export checks estimate validate substitution simulate report figures notebooks test app analysis all clean
 
 setup:          ## create venv + install (pinned)
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e . \
@@ -34,8 +34,6 @@ report:         ## collect every headline number into reports/metrics.json
 figures:        ## README charts -> assets/
 	$(PY) -m elasticity.figures
 
-readme:         ## render README.md + reports/interview_prep.md from templates/ and metrics.json
-	$(PY) -m elasticity.readme
 
 notebooks:
 	$(NB) notebooks/01_eda_and_shocks.ipynb
@@ -47,7 +45,7 @@ test:
 app:
 	.venv/bin/streamlit run app/streamlit_app.py
 
-analysis: checks estimate validate substitution simulate report figures readme   ## everything after BigQuery (offline)
+analysis: checks estimate validate substitution simulate report figures   ## everything after BigQuery (offline)
 
 all: sql export analysis test notebooks
 

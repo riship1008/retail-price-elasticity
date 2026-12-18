@@ -1,4 +1,4 @@
-"""Collect every headline number into reports/metrics.json (the single source for README, app and resume).
+"""Collect every headline number into reports/metrics.json (the single source for the README and the app).
 
 Usage: python -m elasticity.report
 """
